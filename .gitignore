@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets: never in the repository (17 Dec 2026, see SECURITY.md)
+.env
+.env.*
+!.env.example
+backend/.env
