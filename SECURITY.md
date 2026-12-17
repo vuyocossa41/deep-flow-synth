@@ -26,8 +26,13 @@
 - `.env` e `backend/.env` deixaram de ser rastreados (`git rm --cached`). Os ficheiros locais ficam como estão.
 - `.gitignore` passa a ignorar `.env`, `.env.*` (exceto `.env.example`) e `backend/.env`.
 
-## O que NÃO foi feito (precisa da tua aprovação)
+## Histórico reescrito (17 dez 2026, aprovado pelo fundador)
 
-- **Não reescrevi o histórico.** Os valores continuam nos commits antigos e no GitHub.
-- Reescrever (com `git filter-repo` e um force-push em todas as branches) apagaria os valores *deste* repositório. Mas não chega a clones, forks e caches que já os tenham. **Só a revogação resolve.** A reescrita é limpeza depois disso.
+- Usei `git filter-repo --invert-paths --path .env --path backend/.env` em todas as branches (`main`, `correction-benchmark`, `update_worker_name_to_deep-flow-synth`, `claude/security-inventory-*`) e fiz force-push. Os IDs de todos os commits mudaram. Quem tiver um clone antigo deve apagá-lo e clonar de novo, porque um `git pull` voltaria a trazer o histórico antigo.
+- **O que a reescrita não apaga:**
+  - as referências do PR #1 (`refs/pull/1/*`): o GitHub não deixa alterá-las e continuam a apontar para os commits antigos, que se abrem pelo seu hash;
+  - os forks e clones de terceiros;
+  - as caches.
+  Para remover os commits antigos dos servidores do GitHub, só pedindo ao GitHub Support ("remove sensitive data", indicando o repositório e o PR #1).
+- **Por isso, a revogação das chaves Groq e Firecrawl (secção acima) continua obrigatória.**
 - Fora deste âmbito, deixado como estava: `backend/__pycache__/*.pyc` está commitado. Não tem segredos, mas devia estar no `.gitignore`.
