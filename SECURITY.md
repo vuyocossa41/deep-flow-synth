@@ -14,6 +14,11 @@
 - `TAVILY_API_KEY` é lida pelo código, mas nunca foi commitada.
 - `BENCHMARK_CASE_SECRET` só aparece nos documentos, como instrução para a guardar como secret do Worker.
 
+## Estado
+
+- **17 dez 2026:** o fundador revogou as chaves Groq e Firecrawl expostas. Não as testei, porque não se usam credenciais vazadas.
+- Ainda em aberto: confirmar que o backend no Railway usa as chaves novas; pedir ao GitHub Support que apague os commits antigos (opcional, porque as chaves já estão revogadas).
+
 ## O que tens de fazer (só tu podes)
 
 1. **Revogar a chave Groq** em console.groq.com › API Keys. Apagar a chave antiga e criar uma nova.
